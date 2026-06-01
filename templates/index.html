@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>URL Shortener</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#667eea,#764ba2);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        }
+
+        .container{
+            width:900px;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:25px;
+            color:#333;
+        }
+
+        form{
+            display:flex;
+            gap:10px;
+            margin-bottom:25px;
+        }
+
+        input[type="text"]{
+            flex:1;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            font-size:16px;
+        }
+
+        .btn{
+            padding:12px 18px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            color:white;
+            font-size:15px;
+        }
+
+        .shorten{
+            background:#007bff;
+        }
+
+        .copy{
+            background:#28a745;
+        }
+
+        .delete{
+            background:#dc3545;
+        }
+
+        .btn:hover{
+            opacity:0.9;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        th{
+            background:#007bff;
+            color:white;
+        }
+
+        th,td{
+            padding:12px;
+            border:1px solid #ddd;
+            text-align:center;
+        }
+
+        tr:nth-child(even){
+            background:#f8f9fa;
+        }
+
+        .short-url{
+            font-size:14px;
+            word-break:break-all;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🔗 URL Shortener</h1>
+
+    <form action="/shorten" method="POST">
+
+        <input
+            type="text"
+            name="url"
+            placeholder="Enter Long URL..."
+            required>
+
+        <button class="btn shorten" type="submit">
+            Shorten
+        </button>
+
+    </form>
+
+    <table>
+
+        <tr>
+            <th>Original URL</th>
+            <th>Short URL</th>
+            <th>Copy</th>
+            <th>Delete</th>
+        </tr>
+
+        {% for url in urls %}
+
+        <tr>
+
+            <td>
+                <a href="{{ url[0] }}" target="_blank">
+                    Open Link
+                </a>
+            </td>
+
+            <td class="short-url">
+
+                <span id="url{{ loop.index }}">
+                    {{ request.host_url }}{{ url[1] }}
+                </span>
+
+            </td>
+
+            <td>
+
+                <button
+                    class="btn copy"
+                    onclick="copyURL('url{{ loop.index }}')">
+
+                    Copy
+
+                </button>
+
+            </td>
+
+            <td>
+
+                <a href="/delete/{{ url[1] }}">
+
+                    <button
+                        type="button"
+                        class="btn delete">
+
+                        Delete
+
+                    </button>
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<script>
+
+function copyURL(id){
+
+    let text =
+        document.getElementById(id).innerText;
+
+    navigator.clipboard.writeText(text);
+
+    alert("Short URL Copied!");
+}
+
+</script>
+
+</body>
+</html>
